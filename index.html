@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sillage — Parfumeur à Grasse</title>
+  <meta name="description" content="Sillage, maison de parfum à Grasse. Trois extraits composés à la main : Iris d’Encre, Verveine Crue, Cèdre Fumé.">
+  <meta name="theme-color" content="#16101D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316101D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23CDE25F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Réglages ---------- */
+    :root{
+      --encre:#16101D;
+      --craie:#F1ECF4;
+      --craie-2:#D9D2E0;
+      --brume:#A79DB3;
+      --iris:#B9A3E3;
+      --absinthe:#CDE25F;
+      --ambre:#E3A15C;
+      --papier:#ECE6F1;
+      --encre-papier:#1A1322;
+      --filet:rgba(241,236,244,.14);
+      --serif:"Bodoni Moda","Bodoni MT","Didot",Georgia,"Times New Roman",serif;
+      --sans:"Instrument Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+      --gutter:clamp(1.1rem,4vw,3.5rem);
+      --maxw:1280px;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    /* ---------- Base ---------- */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--encre);color:var(--craie);font-family:var(--sans);font-size:1.0625rem;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+    h1,h2,h3,h4,p,dl,dd,dt{margin:0}
+    a{color:inherit}
+    button{font:inherit;color:inherit}
+    svg{display:block}
+    ::selection{background:var(--absinthe);color:var(--encre)}
+    :focus-visible{outline:2px solid var(--absinthe);outline-offset:4px}
+    .atelier :focus-visible{outline-color:#3b2a63}
+
+    .evitement{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--absinthe);color:var(--encre);padding:.6rem 1rem;text-decoration:none;font-weight:600;transition:top .2s}
+    .evitement:focus{top:1rem}
+
+    .grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+
+    .conteneur{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+    .section{padding-block:clamp(4.5rem,11vw,9.5rem)}
+    .titre-section{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,5rem);line-height:.96;letter-spacing:-.02em;text-wrap:balance}
+
+    /* ---------- En-tête ---------- */
+    .entete{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:.95rem var(--gutter);background:rgba(22,16,29,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--filet)}
+    .marque{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;color:var(--craie)}
+    .marque::after{content:"";width:.4em;height:.4em;border-radius:50%;background:var(--absinthe);flex:none}
+    .nav{display:flex;gap:clamp(1rem,2.4vw,2.2rem);font-size:.925rem}
+    .nav a{color:var(--brume);text-decoration:none;padding:.25rem 0;position:relative;transition:color .25s}
+    .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+    .nav a:hover{color:var(--craie)}
+    .nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+    /* ---------- Héros ---------- */
+    .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(5rem,12vh,8rem) 0 clamp(1.75rem,4vh,3rem);overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 72% 8%,#221735 0%,var(--encre) 58%)}
+    .diffusion{position:absolute;inset:-10%;z-index:-2;pointer-events:none}
+    .blob{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+    .blob-a{width:min(60vw,760px);aspect-ratio:1;top:-16%;right:-8%;background:radial-gradient(circle at 45% 45%,#8f78cc 0%,rgba(143,120,204,0) 66%);opacity:.62;animation:derive-a 26s ease-in-out infinite alternate}
+    .blob-b{width:min(36vw,460px);aspect-ratio:1;top:30%;left:44%;background:radial-gradient(circle at 50% 50%,#c67f45 0%,rgba(198,127,69,0) 64%);opacity:.34;animation:derive-b 34s ease-in-out infinite alternate}
+    .blob-c{width:min(40vw,520px);aspect-ratio:1;bottom:-24%;right:4%;background:radial-gradient(circle at 50% 50%,#93ac39 0%,rgba(147,172,57,0) 64%);opacity:.3;animation:derive-c 30s ease-in-out infinite alternate}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(85% 68% at 12% 96%,rgba(22,16,29,.9) 0%,rgba(22,16,29,0) 72%);pointer-events:none}
+    @keyframes derive-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7%,9%,0) scale(1.12)}}
+    @keyframes derive-b{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(10%,-12%,0) scale(1.06)}}
+    @keyframes derive-c{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-9%,-8%,0) scale(1)}}
+
+    .hero-lieu{font-size:.95rem;letter-spacing:.02em;color:var(--brume);margin-bottom:clamp(.9rem,2.2vh,1.75rem)}
+    .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,11vw,9.8rem);line-height:.9;letter-spacing:-.025em}
+    .hero h1 em{font-style:italic;font-weight:400}
+    .ligne{display:block;overflow:hidden;padding:0 .06em .1em 0;margin-bottom:-.1em}
+    .ligne > span{display:inline-block;transform:translateY(112%);animation:monte 1.25s var(--ease) forwards}
+    .ligne:nth-child(1) > span{animation-delay:.12s}
+    .ligne:nth-child(2) > span{animation-delay:.28s}
+    @keyframes monte{to{transform:translateY(0)}}
+    .apparait{opacity:0;animation:apparait .9s ease forwards}
+    .hero-lieu.apparait{animation-delay:.05s;animation-duration:.7s}
+    .hero-bas.apparait{animation-delay:.7s}
+    @keyframes apparait{to{opacity:1}}
+
+    .hero-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;margin-top:clamp(2rem,5vh,4rem)}
+    .hero-texte{max-width:46ch;color:#CFC6DA}
+    .hero-bas .lien{justify-self:end}
+
+    .lien{display:inline-block;color:var(--craie);text-decoration:none;padding-bottom:.3rem;border-bottom:1px solid var(--craie);transition:color .25s,border-color .25s}
+    .lien:hover{color:var(--absinthe);border-color:var(--absinthe)}
+
+    /* ---------- Collection ---------- */
+    .entete-section{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.5rem,5vw,5rem);align-items:end;margin-bottom:clamp(2.5rem,6vw,5rem)}
+    .entete-section p{color:var(--brume);max-width:40ch;font-size:1.02rem;padding-bottom:.5rem}
+
+    .parfum{--accent:var(--iris);border-top:1px solid var(--filet);padding-block:clamp(2.5rem,5.5vw,4.75rem);scroll-margin-top:5rem}
+    .parfum:last-child{border-bottom:1px solid var(--filet)}
+    .parfum--iris{--accent:var(--iris)}
+    .parfum--verveine{--accent:var(--absinthe)}
+    .parfum--cedre{--accent:var(--ambre)}
+    .parfum-corps{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+    .parfum-info{order:1;display:flex;flex-direction:column;align-items:flex-start}
+    .parfum-tache{order:2;display:flex;justify-content:center;align-items:center}
+    .parfum--inverse .parfum-info{order:2}
+    .parfum--inverse .parfum-tache{order:1}
+    .parfum-nom{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6.8vw,5.8rem);line-height:.95;letter-spacing:-.022em;margin-bottom:clamp(.9rem,1.6vw,1.3rem);text-wrap:balance}
+    .parfum-accroche{max-width:46ch;color:var(--craie-2);font-size:1.04rem;line-height:1.66}
+    .parfum-notes{margin-top:1.15rem;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--accent);max-width:44ch}
+    .fiche{display:flex;gap:2.25rem;margin:1.35rem 0 1.6rem;padding-top:1.1rem;border-top:1px solid var(--filet);min-width:min(100%,300px)}
+    .fiche dt{font-size:.78rem;letter-spacing:.04em;color:var(--brume);margin-bottom:.15rem}
+    .fiche dd{font-size:.98rem;color:var(--craie)}
+
+    .bouton{appearance:none;background:none;border:0;border-bottom:1px solid var(--accent);padding:.25rem 0;margin:0;color:var(--accent);font-size:.97rem;cursor:pointer;display:inline-flex;align-items:center;gap:.65rem;transition:color .25s,border-color .25s}
+    .bouton:hover{filter:brightness(1.15)}
+    .bouton-ico{position:relative;width:.72rem;height:.72rem;flex:none}
+    .bouton-ico::before,.bouton-ico::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;margin-top:-.75px;background:currentColor}
+    .bouton-ico::after{transform:rotate(90deg);transition:transform .45s var(--ease)}
+    .ouvert .bouton-ico::after{transform:rotate(0deg)}
+
+    .tache{width:min(100%,470px);height:auto;color:var(--accent);overflow:visible;transition:transform 1.4s var(--ease)}
+    .parfum:hover .tache{transform:scale(1.035) rotate(2deg)}
+
+    .parfum-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+    .ouvert .parfum-detail{grid-template-rows:1fr}
+    .detail-masque{overflow:hidden}
+    .detail-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(1.5rem,3vw,2.5rem);opacity:0;transform:translateY(-8px);transition:opacity .45s ease .05s,transform .45s var(--ease) .05s}
+    .ouvert .detail-inner{opacity:1;transform:none}
+
+    .niveau{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:baseline;padding:.95rem 0;border-top:1px solid var(--filet)}
+    .niveau:first-child{border-top:0;padding-top:0}
+    .niveau:last-child{padding-bottom:0}
+    .niveau h4{font-family:var(--serif);font-weight:500;font-style:italic;font-size:1.3rem;line-height:1.1;color:var(--accent)}
+    .niveau p{color:var(--craie-2);font-size:1rem}
+    .histoire p{color:var(--craie-2);font-size:1rem;max-width:42ch}
+    .histoire .lien{margin-top:1.2rem;font-size:.95rem}
+
+    /* ---------- L’atelier ---------- */
+    .atelier{background:var(--papier);color:var(--encre-papier)}
+    .atelier-grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6.5rem);align-items:start}
+    .atelier h2{font-size:clamp(2.8rem,6.2vw,5.9rem)}
+    .atelier-visuel{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(2.5rem,6vw,5rem)}
+    .atelier-texte{padding-top:.5rem}
+    .atelier-texte .chapeau{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.38;letter-spacing:-.005em;max-width:34ch;margin-bottom:clamp(1.25rem,2.5vw,2rem)}
+    .atelier-texte p:not(.chapeau){max-width:54ch;color:#3B3148;font-size:1.02rem}
+    .atelier-texte p + p{margin-top:1.05rem}
+    .atelier .lien{color:var(--encre-papier);border-color:currentColor}
+    .atelier .lien:hover{color:#4E3A82}
+
+    .mouillette{position:relative;width:clamp(120px,16vw,176px);aspect-ratio:1/3.3;background:linear-gradient(180deg,#FCF9FD 0%,#F1EAF5 55%,#E4DAEC 100%);border-radius:2px 2px 5px 5px;box-shadow:0 1px 0 rgba(26,19,34,.08),0 30px 50px -30px rgba(26,19,34,.45);transform:rotate(-8deg);transform-origin:50% 100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.1rem;overflow:hidden}
+    .mouillette::before{content:"";position:absolute;left:-10%;right:-10%;top:-8%;height:52%;background:radial-gradient(60% 62% at 46% 34%,#9c84d6 0%,rgba(156,132,214,.55) 42%,rgba(156,132,214,0) 78%);mix-blend-mode:multiply;filter:blur(2px);border-radius:0 0 46% 54% / 0 0 60% 55%}
+    .mouillette span{position:relative;font-family:var(--serif);font-style:italic;font-size:1.05rem;letter-spacing:.06em;color:#2A2135}
+
+    /* ---------- Le test ---------- */
+    .test-grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5.5rem);align-items:start}
+    .test-intro p{color:var(--brume);margin-top:1.2rem;max-width:32ch}
+    .test-boite{border:1px solid var(--filet);background:linear-gradient(180deg,rgba(241,236,244,.035) 0%,rgba(241,236,244,0) 60%);padding:clamp(1.4rem,3vw,2.6rem);min-height:360px;display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,2.25rem);border-radius:2px}
+    .test-jauge{display:flex;align-items:center;gap:1rem;font-size:.85rem;color:var(--brume);font-variant-numeric:tabular-nums}
+    .test-barre{flex:1;height:1px;background:var(--filet);position:relative;overflow:hidden}
+    .test-barre i{position:absolute;inset:0;background:var(--absinthe);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s var(--ease)}
+    #test-zone{flex:1;display:flex;flex-direction:column}
+    .question{display:flex;flex-direction:column;flex:1;animation:question-entree .55s var(--ease)}
+    .question.part{opacity:0;transform:translateY(-8px);transition:opacity .24s ease,transform .24s ease}
+    @keyframes question-entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .question-titre{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,2.5vw,2.15rem);line-height:1.14;letter-spacing:-.01em;margin-bottom:1.1rem;outline:none}
+    .reponses{display:flex;flex-direction:column;margin-top:auto}
+    .reponse{appearance:none;background:none;border:0;border-top:1px solid var(--filet);text-align:left;padding:.95rem .1rem;color:var(--craie);font-size:1.02rem;line-height:1.4;cursor:pointer;transition:color .22s,padding-left .35s var(--ease)}
+    .reponse:last-child{border-bottom:1px solid var(--filet)}
+    .reponse:hover{color:var(--absinthe);padding-left:.7rem}
+    .reponse:focus-visible{outline-offset:2px}
+    .resultat{display:flex;flex-direction:column;flex:1;animation:question-entree .55s var(--ease)}
+    .resultat-sur{font-size:.85rem;color:var(--brume);margin-bottom:.35rem}
+    .resultat-nom{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,4.2vw,3.6rem);line-height:.98;letter-spacing:-.02em;color:var(--accent);margin-bottom:.9rem;outline:none}
+    .resultat-texte{color:var(--craie-2);max-width:46ch}
+    .resultat-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:auto;padding-top:1.5rem}
+    .lien-bouton{appearance:none;background:none;border:0;padding:.25rem 0;color:var(--brume);font-size:.95rem;cursor:pointer;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+    .lien-bouton:hover{color:var(--craie);border-color:currentColor}
+
+    /* ---------- Contact ---------- */
+    .contact{border-top:1px solid var(--filet)}
+    .contact-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+    .contact h2{margin-bottom:1.25rem}
+    .contact-texte p{color:var(--craie-2);max-width:44ch}
+    .contact-texte a{color:var(--craie);text-underline-offset:.22em;text-decoration-thickness:1px}
+    .contact-texte a:hover{color:var(--absinthe)}
+    .contact-texte .contact-adresse{margin-top:1.1rem;color:var(--brume);font-size:.98rem;line-height:1.6}
+    .lettre{display:flex;flex-direction:column;gap:.85rem;padding-top:.35rem}
+    .lettre label{font-size:1rem;color:var(--craie)}
+    .lettre-champ{display:flex;align-items:stretch;border-bottom:1px solid var(--brume);max-width:480px;transition:border-color .25s}
+    .lettre-champ:focus-within{border-color:var(--absinthe)}
+    .lettre input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--craie);font:inherit;font-size:1.05rem;padding:.65rem 0}
+    .lettre input::placeholder{color:#7E738C}
+    .lettre button{appearance:none;background:none;border:0;padding:.65rem 0 .65rem 1rem;color:var(--absinthe);font-size:.98rem;cursor:pointer}
+    .lettre button:hover{text-decoration:underline;text-underline-offset:.2em}
+    .lettre-msg{font-size:.93rem;color:var(--absinthe);min-height:1.4em}
+    .lettre-msg.erreur{color:#F2A7A0}
+    .lettre-note{font-size:.86rem;color:var(--brume)}
+
+    /* ---------- Pied ---------- */
+    .pied{border-top:1px solid var(--filet);padding-block:2rem 3rem;color:var(--brume);font-size:.86rem}
+    .pied-grille{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem 2rem}
+    .pied-marque{font-family:var(--serif);font-size:1rem;letter-spacing:.24em;text-transform:uppercase;color:var(--craie)}
+
+    /* ---------- Adaptations ---------- */
+    @media (max-width:900px){
+      .entete-section{grid-template-columns:1fr;align-items:start;gap:1.1rem}
+      .entete-section p{padding-bottom:0}
+      .parfum-corps{grid-template-columns:1fr;gap:0}
+      .parfum-info,.parfum--inverse .parfum-info{order:2}
+      .parfum-tache,.parfum--inverse .parfum-tache{order:1}
+      .parfum-tache{margin:0 auto clamp(1.25rem,5vw,2rem);width:min(72vw,330px)}
+      .detail-inner{grid-template-columns:1fr;gap:1.75rem}
+      .atelier-grille{grid-template-columns:1fr;gap:2.5rem}
+      .atelier-visuel{gap:2.25rem}
+      .test-grille{grid-template-columns:1fr;gap:2rem}
+      .contact-grille{grid-template-columns:1fr;gap:2.5rem}
+    }
+    @media (max-width:700px){
+      .hero-bas{grid-template-columns:1fr;gap:1.4rem;align-items:start}
+      .hero-bas .lien{justify-self:start}
+      .nav{gap:1rem;font-size:.9rem}
+      .nav-secondaire{display:none}
+      .niveau{grid-template-columns:5.25rem minmax(0,1fr);gap:.75rem}
+      .fiche{gap:1.75rem}
+    }
+    @media (max-width:420px){
+      .marque{font-size:.95rem;letter-spacing:.18em}
+      .nav{font-size:.86rem;gap:.8rem}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0s !important}
+      .blob{animation:none !important}
+      .ligne > span{transform:none}
+      .apparait{opacity:1}
+      .parfum:hover .tache{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="evitement" href="#parfums">Aller aux parfums</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a class="marque" href="#haut" aria-label="Sillage, retour en haut">Sillage</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#parfums">Parfums</a>
+      <a href="#atelier" class="nav-secondaire">Atelier</a>
+      <a href="#test">Test</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="haut">
+    <!-- Héros -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="diffusion" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+      </div>
+      <div class="conteneur hero-contenu">
+        <p class="hero-lieu apparait">Parfumeur à Grasse depuis 1987</p>
+        <h1 id="titre-hero">
+          <span class="ligne"><span>Ce qu’il reste</span></span>
+          <span class="ligne"><span><em>de vous.</em></span></span>
+        </h1>
+      </div>
+      <div class="conteneur hero-bas apparait">
+        <p class="hero-texte">Sillage est une petite maison de parfum installée à Grasse. Trois extraits seulement, composés à la main, pensés pour rester sur la peau longtemps après votre départ.</p>
+        <a class="lien" href="#parfums">Découvrir les parfums</a>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="section" id="parfums" aria-labelledby="titre-parfums">
+      <div class="conteneur">
+        <header class="entete-section">
+          <h2 class="titre-section" id="titre-parfums">Trois extraits,<br>pas davantage.</h2>
+          <p>Composés à Grasse et remplis à la main, en lots de deux cents flacons. Chacun a sa couleur ; ouvrez la pyramide pour voir ce qu’il contient.</p>
+        </header>
+
+        <!-- Iris d’Encre -->
+        <article class="parfum parfum--iris" data-parfum="iris" aria-labelledby="nom-iris">
+          <div class="parfum-corps">
+            <div class="parfum-info">
+              <h3 class="parfum-nom" id="nom-iris">Iris d’Encre</h3>
+              <p class="parfum-accroche">L’iris est une racine qui passe trois ans sous terre avant de sentir la poudre et le froid. On l’a habillée d’un daim très sec et d’une pointe de vétiver fumé : une élégance un peu sévère, comme une lettre écrite à l’encre noire.</p>
+              <p class="parfum-notes">Iris pâle, daim suédé, vétiver fumé</p>
+              <dl class="fiche">
+                <div><dt>Format</dt><dd>Extrait, 30 ml</dd></div>
+                <div><dt>Prix</dt><dd>110 €</dd></div>
+              </dl>
+              <button type="button" class="bouton" aria-expanded="false" aria-controls="detail-iris">
+                <span class="bouton-ico" aria-hidden="true"></span>
+                <span class="bouton-texte">Voir la pyramide olfactive</span>
+              </button>
+            </div>
+            <div class="parfum-tache" aria-hidden="true">
+              <svg class="tache" viewBox="0 0 600 600" focusable="false">
+                <defs>
+                  <radialGradient id="t-iris" cx="44%" cy="40%" r="58%">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".95"/>
+                    <stop offset=".5" stop-color="currentColor" stop-opacity=".55"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="f-iris" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="7" result="b"/>
+                    <feDisplacementMap in="SourceGraphic" in2="b" scale="115" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="4"/>
+                  </filter>
+                </defs>
+                <g filter="url(#f-iris)" fill="url(#t-iris)">
+                  <circle cx="290" cy="310" r="205"/>
+                  <circle cx="478" cy="126" r="15"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="parfum-detail" id="detail-iris" inert>
+            <div class="detail-masque">
+              <div class="detail-inner">
+                <div class="pyramide">
+                  <div class="niveau"><h4>Tête</h4><p>Poivre rose, bergamote de Calabre</p></div>
+                  <div class="niveau"><h4>Cœur</h4><p>Iris pâle, daim suédé, violette</p></div>
+                  <div class="niveau"><h4>Fond</h4><p>Vétiver de Haïti, encens clair, musc blanc</p></div>
+                </div>
+                <div class="histoire">
+                  <p>Il se porte près de la peau, au creux du poignet. Laissez-lui une minute : la poudre s’installe, puis le bois prend le relais.</p>
+                  <a class="lien" href="mailto:bonjour@sillage-parfums.fr?subject=Demande%20d%27%C3%A9chantillon%20-%20Iris%20d%27Encre">Demander un échantillon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Verveine Crue -->
+        <article class="parfum parfum--verveine parfum--inverse" data-parfum="verveine" aria-labelledby="nom-verveine">
+          <div class="parfum-corps">
+            <div class="parfum-info">
+              <h3 class="parfum-nom" id="nom-verveine">Verveine Crue</h3>
+              <p class="parfum-accroche">De la verveine froissée entre deux doigts, le piquant du poivre vert, la mousse d’un sous-bois après la pluie. C’est un parfum qui ne s’assoit pas : il file devant vous.</p>
+              <p class="parfum-notes">Verveine écrasée, poivre vert, mousse de chêne</p>
+              <dl class="fiche">
+                <div><dt>Format</dt><dd>Extrait, 30 ml</dd></div>
+                <div><dt>Prix</dt><dd>95 €</dd></div>
+              </dl>
+              <button type="button" class="bouton" aria-expanded="false" aria-controls="detail-verveine">
+                <span class="bouton-ico" aria-hidden="true"></span>
+                <span class="bouton-texte">Voir la pyramide olfactive</span>
+              </button>
+            </div>
+            <div class="parfum-tache" aria-hidden="true">
+              <svg class="tache" viewBox="0 0 600 600" focusable="false">
+                <defs>
+                  <radialGradient id="t-verveine" cx="48%" cy="44%" r="58%">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".95"/>
+                    <stop offset=".5" stop-color="currentColor" stop-opacity=".55"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="f-verveine" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="23" result="b"/>
+                    <feDisplacementMap in="SourceGraphic" in2="b" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="4"/>
+                  </filter>
+                </defs>
+                <g filter="url(#f-verveine)" fill="url(#t-verveine)">
+                  <circle cx="305" cy="300" r="200"/>
+                  <circle cx="118" cy="470" r="13"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="parfum-detail" id="detail-verveine" inert>
+            <div class="detail-masque">
+              <div class="detail-inner">
+                <div class="pyramide">
+                  <div class="niveau"><h4>Tête</h4><p>Verveine, citron vert, poivre vert</p></div>
+                  <div class="niveau"><h4>Cœur</h4><p>Géranium rosat, menthe fraîche, feuille de figuier</p></div>
+                  <div class="niveau"><h4>Fond</h4><p>Mousse de chêne, vétiver, cèdre blanc</p></div>
+                </div>
+                <div class="histoire">
+                  <p>À porter dès le matin, sur les poignets et le col. Il tient mieux qu’on ne croit : la mousse de chêne lui donne une vraie tenue.</p>
+                  <a class="lien" href="mailto:bonjour@sillage-parfums.fr?subject=Demande%20d%27%C3%A9chantillon%20-%20Verveine%20Crue">Demander un échantillon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cèdre Fumé -->
+        <article class="parfum parfum--cedre" data-parfum="cedre" aria-labelledby="nom-cedre">
+          <div class="parfum-corps">
+            <div class="parfum-info">
+              <h3 class="parfum-nom" id="nom-cedre">Cèdre Fumé</h3>
+              <p class="parfum-accroche">Du bois qui crépite, une volute d’encens, la chaleur sourde de l’ambre gris. Un parfum du soir, à mettre quand la lumière tombe et qu’on n’a plus envie de sortir.</p>
+              <p class="parfum-notes">Cèdre de l’Atlas, encens, ambre gris</p>
+              <dl class="fiche">
+                <div><dt>Format</dt><dd>Extrait, 30 ml</dd></div>
+                <div><dt>Prix</dt><dd>125 €</dd></div>
+              </dl>
+              <button type="button" class="bouton" aria-expanded="false" aria-controls="detail-cedre">
+                <span class="bouton-ico" aria-hidden="true"></span>
+                <span class="bouton-texte">Voir la pyramide olfactive</span>
+              </button>
+            </div>
+            <div class="parfum-tache" aria-hidden="true">
+              <svg class="tache" viewBox="0 0 600 600" focusable="false">
+                <defs>
+                  <radialGradient id="t-cedre" cx="42%" cy="40%" r="58%">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".95"/>
+                    <stop offset=".5" stop-color="currentColor" stop-opacity=".55"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="f-cedre" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="3" seed="41" result="b"/>
+                    <feDisplacementMap in="SourceGraphic" in2="b" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="4"/>
+                  </filter>
+                </defs>
+                <g filter="url(#f-cedre)" fill="url(#t-cedre)">
+                  <circle cx="300" cy="300" r="205"/>
+                  <circle cx="492" cy="452" r="14"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="parfum-detail" id="detail-cedre" inert>
+            <div class="detail-masque">
+              <div class="detail-inner">
+                <div class="pyramide">
+                  <div class="niveau"><h4>Tête</h4><p>Baies de genièvre, poivre noir</p></div>
+                  <div class="niveau"><h4>Cœur</h4><p>Cèdre de l’Atlas, encens, fève tonka</p></div>
+                  <div class="niveau"><h4>Fond</h4><p>Ambre gris, benjoin, bois de santal</p></div>
+                </div>
+                <div class="histoire">
+                  <p>Un parfum de fin de journée. Vaporisez-le sur le haut de la poitrine ou sur une écharpe : le cèdre s’y accroche des jours entiers.</p>
+                  <a class="lien" href="mailto:bonjour@sillage-parfums.fr?subject=Demande%20d%27%C3%A9chantillon%20-%20C%C3%A8dre%20Fum%C3%A9">Demander un échantillon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- L’atelier -->
+    <section class="atelier section" id="atelier" aria-labelledby="titre-atelier">
+      <div class="conteneur atelier-grille">
+        <div class="atelier-visuel">
+          <h2 class="titre-section" id="titre-atelier">Le geste<br>est lent.</h2>
+          <div class="mouillette" aria-hidden="true"><span>Sillage</span></div>
+        </div>
+        <div class="atelier-texte">
+          <p class="chapeau">Tout se passe dans un ancien atelier de gantier, à Grasse, entre un mur de flacons ambrés et une balance qui n’a pas changé depuis 1987.</p>
+          <p>Nous composons en très petite quantité. Chaque concentré repose six semaines dans le noir avant d’être filtré à froid, puis les flacons sont remplis, bouchés et étiquetés à la main. Un lot ne dépasse jamais deux cents pièces : au-delà, on n’entend plus ce que le parfum veut devenir.</p>
+          <p>Il n’y a pas de saison, pas de collection capsule. Quand un extrait sort de l’atelier, il reste au catalogue jusqu’à ce qu’il n’y en ait plus.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Le test -->
+    <section class="section" id="test" aria-labelledby="titre-test">
+      <div class="conteneur test-grille">
+        <div class="test-intro">
+          <h2 class="titre-section" id="titre-test">Quel sillage<br>est le vôtre&nbsp;?</h2>
+          <p>Trois questions, du premier mouvement. On ne juge pas.</p>
+        </div>
+        <div class="test-boite">
+          <div class="test-jauge" aria-hidden="true">
+            <span id="test-compteur">1 / 3</span>
+            <div class="test-barre"><i id="test-barre"></i></div>
+          </div>
+          <div id="test-zone">
+            <noscript><p>Le test a besoin de JavaScript pour fonctionner.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+      <div class="conteneur contact-grille">
+        <div class="contact-texte">
+          <h2 class="titre-section" id="titre-contact">Écrivez-nous</h2>
+          <p>Pour commander un flacon, demander un échantillon ou passer voir l’atelier : <a href="mailto:bonjour@sillage-parfums.fr">bonjour@sillage-parfums.fr</a></p>
+          <p class="contact-adresse">14 rue des Fabriques, 06130 Grasse<br>Du mardi au samedi, de 10 h à 18 h.</p>
+        </div>
+        <form class="lettre" id="form-lettre" novalidate>
+          <label for="courriel">Recevoir les lettres de l’atelier</label>
+          <div class="lettre-champ">
+            <input id="courriel" name="courriel" type="email" placeholder="votre@courriel.fr" autocomplete="email" required>
+            <button type="submit">S’inscrire</button>
+          </div>
+          <p class="lettre-msg" id="lettre-msg" role="status" aria-live="polite"></p>
+          <p class="lettre-note">Une lettre par saison. Votre adresse ne sert qu’à ça.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <p class="pied-marque">Sillage</p>
+      <p>Maison de parfum, Grasse</p>
+      <p>© 2026 Sillage. Site de démonstration.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* — Pyramides olfactives — */
+    document.querySelectorAll(".parfum .bouton").forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        var article = bouton.closest(".parfum");
+        var detail = article.querySelector(".parfum-detail");
+        var ouvert = article.classList.toggle("ouvert");
+        bouton.setAttribute("aria-expanded", ouvert ? "true" : "false");
+        detail.inert = !ouvert;
+        bouton.querySelector(".bouton-texte").textContent = ouvert
+          ? "Masquer la pyramide olfactive"
+          : "Voir la pyramide olfactive";
+      });
+    });
+
+    /* — Le test — */
+    var QUESTIONS = [
+      {
+        titre: "Votre heure préférée de la journée",
+        reponses: [
+          { texte: "Tôt le matin, quand tout est net", p: "verveine" },
+          { texte: "La fin d’après-midi, quand la lumière pâlit", p: "iris" },
+          { texte: "Le soir, une fois la porte refermée", p: "cedre" }
+        ]
+      },
+      {
+        titre: "Ce que vous choisissez d’abord en entrant quelque part",
+        reponses: [
+          { texte: "Un bouquet de verveine sur le rebord de la fenêtre", p: "verveine" },
+          { texte: "Une lettre manuscrite sur du papier épais", p: "iris" },
+          { texte: "Le feu allumé dans l’âtre", p: "cedre" }
+        ]
+      },
+      {
+        titre: "Le compliment qui vous toucherait le plus",
+        reponses: [
+          { texte: "« On dirait le matin. »", p: "verveine" },
+          { texte: "« Vous sentez le propre, mais pas lisse. »", p: "iris" },
+          { texte: "« Vous me faites penser à quelque chose que j’aimais. »", p: "cedre" }
+        ]
+      }
+    ];
+
+    var RESULTATS = {
+      iris: {
+        nom: "Iris d’Encre",
+        couleur: "--iris",
+        texte: "Vous êtes de ceux qui arrivent sans bruit et qu’on remarque longtemps après. L’iris, la poudre et le daim : un sillage posé, un peu sévère, impossible à oublier."
+      },
+      verveine: {
+        nom: "Verveine Crue",
+        couleur: "--absinthe",
+        texte: "Vous avancez sans vous retourner. La verveine écrasée et le poivre vert sont faits pour les gens qui ouvrent les fenêtres en plein hiver."
+      },
+      cedre: {
+        nom: "Cèdre Fumé",
+        couleur: "--ambre",
+        texte: "Vous gardez la lumière pour plus tard. Le cèdre, l’encens et l’ambre gris : un parfum de fin de journée, quand la porte se referme."
+      }
+    };
+
+    var zone = document.getElementById("test-zone");
+    var compteur = document.getElementById("test-compteur");
+    var barre = document.getElementById("test-barre");
+    var etape = 0;
+    var scores = { iris: 0, verveine: 0, cedre: 0 };
+    var occupe = false;
+
+    function majJauge(part) {
+      if (barre) barre.style.transform = "scaleX(" + part + ")";
+    }
+
+    function afficherQuestion(focus) {
+      if (!zone) return;
+      var q = QUESTIONS[etape];
+      compteur.textContent = (etape + 1) + " / " + QUESTIONS.length;
+      majJauge(etape / QUESTIONS.length);
+      var html = '<div class="question">';
+      html += '<h3 class="question-titre"' + (focus ? ' tabindex="-1"' : "") + ">" + q.titre + "</h3>";
+      html += '<div class="reponses">';
+      q.reponses.forEach(function (r) {
+        html += '<button type="button" class="reponse" data-p="' + r.p + '">' + r.texte + "</button>";
+      });
+      html += "</div></div>";
+      zone.innerHTML = html;
+      if (focus) {
+        var titre = zone.querySelector(".question-titre");
+        if (titre) titre.focus({ preventScroll: true });
+      }
+    }
+
+    function afficherResultat() {
+      compteur.textContent = "Terminé";
+      majJauge(1);
+      var gagnant = Object.keys(scores).reduce(function (a, b) {
+        return scores[b] > scores[a] ? b : a;
+      });
+      var r = RESULTATS[gagnant];
+      zone.innerHTML =
+        '<div class="resultat" style="--accent: var(' + r.couleur + ')">' +
+          '<p class="resultat-sur">Votre sillage</p>' +
+          '<h3 class="resultat-nom" tabindex="-1">' + r.nom + "</h3>" +
+          '<p class="resultat-texte">' + r.texte + "</p>" +
+          '<div class="resultat-actions">' +
+            '<button type="button" class="bouton" data-ouvrir="' + gagnant + '"><span class="bouton-texte">Ouvrir sa pyramide</span></button>' +
+            '<button type="button" class="lien-bouton" id="test-refaire">Refaire le test</button>' +
+          "</div>" +
+        "</div>";
+      var titre = zone.querySelector(".resultat-nom");
+      if (titre) titre.focus({ preventScroll: true });
+    }
+
+    if (zone) {
+      zone.addEventListener("click", function (e) {
+        var rep = e.target.closest(".reponse");
+        if (rep && !occupe) {
+          occupe = true;
+          scores[rep.dataset.p] += 1;
+          var question = zone.querySelector(".question");
+          if (question) question.classList.add("part");
+          window.setTimeout(function () {
+            occupe = false;
+            etape += 1;
+            if (etape < QUESTIONS.length) afficherQuestion(true);
+            else afficherResultat();
+          }, reduit ? 0 : 260);
+          return;
+        }
+        if (e.target.closest("#test-refaire")) {
+          etape = 0;
+          scores = { iris: 0, verveine: 0, cedre: 0 };
+          afficherQuestion(true);
+        }
+      });
+    }
+
+    /* — « Ouvrir sa pyramide » depuis le test — */
+    document.addEventListener("click", function (e) {
+      var decl = e.target.closest("[data-ouvrir]");
+      if (!decl) return;
+      var article = document.querySelector('.parfum[data-parfum="' + decl.dataset.ouvrir + '"]');
+      if (!article) return;
+      if (!article.classList.contains("ouvert")) {
+        article.querySelector(".bouton").click();
+      }
+      window.setTimeout(function () {
+        article.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" });
+      }, 80);
+    });
+
+    /* — Lettre de l’atelier — */
+    var form = document.getElementById("form-lettre");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var champ = document.getElementById("courriel");
+        var msg = document.getElementById("lettre-msg");
+        if (!champ.value.trim() || !champ.checkValidity()) {
+          msg.textContent = "L’adresse semble incomplète. Vérifiez-la, puis réessayez.";
+          msg.classList.add("erreur");
+          champ.focus();
+          return;
+        }
+        msg.classList.remove("erreur");
+        msg.textContent = "Merci. Vous recevrez la prochaine lettre de l’atelier.";
+        form.reset();
+      });
+    }
+
+    afficherQuestion(false);
+  })();
+  </script>
+</body>
+</html>
